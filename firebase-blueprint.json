@@ -1,0 +1,54 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Stores student profile information and career stats",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "The Firebase Auth UID" },
+        "email": { "type": "string", "description": "User email" },
+        "displayName": { "type": "string" },
+        "streak": { "type": "number" },
+        "totalPoints": { "type": "number" },
+        "skillsData": { 
+          "type": "object",
+          "properties": {
+            "suggestedRole": { "type": "string" },
+            "marketDemand": { "type": "number" },
+            "currentSkills": { "type": "array", "items": { "type": "string" } },
+            "missingSkills": { "type": "array", "items": { "type": "string" } },
+            "longTermGoal": { "type": "string" }
+          }
+        },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email"]
+    },
+    "Task": {
+      "title": "Task",
+      "description": "A daily career task for the student",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "uid": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string", "enum": ["learning", "coding", "soft-skills", "portfolio"] },
+        "timeEstimate": { "type": "string" },
+        "isCompleted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "uid", "title", "isCompleted"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": "UserProfile",
+      "description": "User profile data scoped by UID"
+    },
+    "/users/{uid}/tasks/{taskId}": {
+      "schema": "Task",
+      "description": "Tasks generated for a specific user"
+    }
+  }
+}
